@@ -1,32 +1,65 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
-import "./globals.css"
-// TODO: Task 2.1 - Set up Clerk authentication service
-// import { ClerkProvider } from "@clerk/nextjs"
-import { ThemeProvider } from "@/components/theme-provider"
-
-const inter = Inter({ subsets: ["latin"] })
+import { ClerkProvider } from "@clerk/nextjs";
+import { Analytics } from "@vercel/analytics/next";
+import type { Metadata } from "next";
+import Script from "next/script";
+import type { ReactNode } from "react";
+import { ThemeProvider } from "@/components/theme-provider";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Project Management Tool",
-  description: "Team collaboration and project management platform",
-    generator: 'v0.dev'
-}
+	title: {
+		default: "Kanvas",
+		template: "%s · Kanvas",
+	},
+	description:
+		"Kanvas is the collaborative canvas for planning projects, organizing tasks, and moving work forward.",
+	icons: { icon: "/logo.svg", apple: "/logo.svg" },
+};
+
+const themeScript = `
+(() => {
+	try {
+		const savedTheme =
+			localStorage.getItem("kanvas-theme") ||
+			localStorage.getItem("flowora-theme") ||
+			localStorage.getItem("projectflow-theme");
+
+		const isDark = savedTheme
+			? savedTheme === "dark"
+			: window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+		document.documentElement.classList.toggle("dark", isDark);
+		document.documentElement.style.colorScheme = isDark
+			? "dark"
+			: "light";
+
+		const savedAccent = localStorage.getItem("kanvas-accent-color") || localStorage.getItem("flowora-accent-color");
+		if (savedAccent && /^#[0-9a-f]{6}$/i.test(savedAccent)) {
+			document.documentElement.style.setProperty("--brand-color", savedAccent);
+		}
+	} catch {}
+})();
+`;
 
 export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    // TODO: Task 2.1 - Wrap with ClerkProvider once Clerk is set up
-    // <ClerkProvider>
-    <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
-    </html>
-    // </ClerkProvider>
-  )
+	children,
+}: Readonly<{
+	children: ReactNode;
+}>) {
+	return (
+		<ClerkProvider>
+			<html lang="en" suppressHydrationWarning>
+				<head>
+					<Script id="kanvas-theme-init" strategy="beforeInteractive">
+						{themeScript}
+					</Script>
+				</head>
+
+				<body>
+					<ThemeProvider>{children}</ThemeProvider>
+					<Analytics />
+				</body>
+			</html>
+		</ClerkProvider>
+	);
 }

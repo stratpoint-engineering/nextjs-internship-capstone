@@ -1,53 +1,260 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+	--radius: 0.875rem;
+	--brand-color: #7467f0;
+
+	/* Kanvas: neutral surfaces with a configurable creative accent. */
+	--platinum: #eef0f4;
+	--french-gray: #dfe2e8;
+	--outer-space: #172033;
+	--paynes-gray: #667085;
+	--blue-munsell: var(--brand-color);
+
+	--flow-violet: var(--brand-color);
+	--flow-pink: #e989b8;
+	--flow-coral: #f29586;
+	--flow-peach: #f5ad78;
+	--flow-yellow: #e9be65;
+	--flow-mint: #76caa5;
+	--flow-cyan: #72bada;
+
+	--background: #f8f9fc;
+	--foreground: #172033;
+	--card: #ffffff;
+	--card-foreground: #172033;
+	--popover: #ffffff;
+	--popover-foreground: #172033;
+	--primary: var(--brand-color);
+	--primary-foreground: #ffffff;
+	--secondary: #f3f4f8;
+	--secondary-foreground: #273044;
+	--muted: #f1f3f7;
+	--muted-foreground: #667085;
+	--accent: color-mix(in srgb, var(--brand-color) 12%, white);
+	--accent-foreground: color-mix(in srgb, var(--brand-color) 72%, black);
+	--destructive: #dc5c67;
+	--destructive-foreground: #ffffff;
+	--border: #e5e7ed;
+	--input: #dfe2e8;
+	--ring: var(--brand-color);
+}
+
+.dark {
+	--background: #09090b;
+	--foreground: #f5f5f5;
+	--card: #151517;
+	--card-foreground: #f7f8fb;
+	--popover: #151517;
+	--popover-foreground: #f7f8fb;
+	--primary: color-mix(in srgb, var(--brand-color) 75%, white);
+	--primary-foreground: #09090b;
+	--secondary: #202023;
+	--secondary-foreground: #f3f4f8;
+	--muted: #202023;
+	--muted-foreground: #a3a3aa;
+	--accent: color-mix(in srgb, var(--brand-color) 28%, #09090b);
+	--accent-foreground: color-mix(in srgb, var(--brand-color) 45%, white);
+	--destructive: #ef7a83;
+	--destructive-foreground: #1a1012;
+	--border: #2c2c31;
+	--input: #3a3a40;
+	--ring: color-mix(in srgb, var(--brand-color) 75%, white);
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-platinum: var(--platinum);
+	--color-french_gray: var(--french-gray);
+	--color-outer_space: var(--outer-space);
+	--color-paynes_gray: var(--paynes-gray);
+	--color-blue_munsell: var(--blue-munsell);
+	--font-sans: "Inter", "Geist", ui-sans-serif, system-ui, sans-serif;
+	--radius-lg: var(--radius);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-sm: calc(var(--radius) - 4px);
+}
+
+/* Legacy utility scales are intentionally retained so existing functional
+ * components remain compatible while rendering with the Kanvas palette. */
+@theme {
+	--color-platinum-50: #fbfbfd;
+	--color-platinum-100: #f8f9fc;
+	--color-platinum-200: #f3f4f8;
+	--color-platinum-300: #eef0f4;
+	--color-platinum-400: #e6e8ed;
+	--color-platinum-500: #dfe2e8;
+	--color-platinum-600: #b8bec9;
+	--color-platinum-700: #f1f3f7;
+	--color-platinum-800: #30384a;
+	--color-platinum-900: #f7f8fb;
+
+	--color-french_gray-50: #fafbfc;
+	--color-french_gray-100: #f4f5f8;
+	--color-french_gray-200: #eceef2;
+	--color-french_gray-300: #e2e5eb;
+	--color-french_gray-400: #aeb5c4;
+	--color-french_gray-500: #dfe2e8;
+	--color-french_gray-600: #8790a2;
+	--color-french_gray-700: #697386;
+	--color-french_gray-800: #394155;
+	--color-french_gray-900: #f7f8fb;
+
+	--color-outer_space-50: #e7e9ef;
+	--color-outer_space-100: #c8ced9;
+	--color-outer_space-200: #9ba4b5;
+	--color-outer_space-300: #29292d;
+	--color-outer_space-400: #202023;
+	--color-outer_space-500: #171719;
+	--color-outer_space-600: #111113;
+	--color-outer_space-700: #0d0d0f;
+	--color-outer_space-800: #09090b;
+	--color-outer_space-900: #111113;
+
+	--color-paynes_gray-50: #f1f3f6;
+	--color-paynes_gray-100: #e1e5eb;
+	--color-paynes_gray-200: #c5cbd5;
+	--color-paynes_gray-300: #9aa3b2;
+	--color-paynes_gray-400: #7c8799;
+	--color-paynes_gray-500: #667085;
+	--color-paynes_gray-600: #525d70;
+	--color-paynes_gray-700: #3f495a;
+	--color-paynes_gray-800: #2e3544;
+	--color-paynes_gray-900: #e9edf3;
+
+	--color-blue_munsell-50: color-mix(in srgb, var(--brand-color) 8%, white);
+	--color-blue_munsell-100: color-mix(in srgb, var(--brand-color) 16%, white);
+	--color-blue_munsell-200: color-mix(in srgb, var(--brand-color) 30%, white);
+	--color-blue_munsell-300: color-mix(in srgb, var(--brand-color) 48%, white);
+	--color-blue_munsell-400: color-mix(in srgb, var(--brand-color) 72%, white);
+	--color-blue_munsell-500: var(--brand-color);
+	--color-blue_munsell-600: color-mix(in srgb, var(--brand-color) 88%, black);
+	--color-blue_munsell-700: color-mix(in srgb, var(--brand-color) 74%, black);
+	--color-blue_munsell-800: color-mix(in srgb, var(--brand-color) 58%, black);
+	--color-blue_munsell-900: color-mix(in srgb, var(--brand-color) 40%, black);
+}
 
 @layer base {
-  :root {
-    /* Custom color palette variables */
-    --platinum: #dcdcdd;
-    --french-gray: #c5c3c6;
-    --outer-space: #46494c;
-    --paynes-gray: #4c5c68;
-    --blue-munsell: #1985a1;
-  }
-
-  .dark {
-    /* Dark theme color adjustments */
-  }
+	* {
+		border-color: var(--border);
+	}
+	html {
+		background: var(--background);
+	}
+	body {
+		min-height: 100vh;
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+	::selection {
+		background: color-mix(in srgb, var(--brand-color) 28%, white);
+		color: color-mix(in srgb, var(--brand-color) 55%, black);
+	}
 }
 
-@layer utilities {
-  .line-clamp-2 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .line-clamp-3 {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
+.flowora-rainbow-line {
+	background: linear-gradient(
+		90deg,
+		var(--brand-color),
+		#e989b8,
+		#f29586,
+		#e9be65,
+		#76caa5,
+		#72bada
+	);
 }
 
-/* Custom scrollbar styles */
+.flowora-soft-gradient {
+	background:
+		radial-gradient(
+			circle at 10% 10%,
+			color-mix(in srgb, var(--brand-color) 14%, transparent),
+			transparent 32%
+		),
+		radial-gradient(
+			circle at 90% 16%,
+			rgba(242, 149, 134, 0.12),
+			transparent 30%
+		),
+		radial-gradient(
+			circle at 74% 88%,
+			rgba(118, 202, 165, 0.1),
+			transparent 31%
+		),
+		var(--background);
+}
+
+.flowora-auth-background {
+	background:
+		linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--brand-color) 6%, transparent),
+			transparent 44%
+		),
+		radial-gradient(
+			circle at 12% 20%,
+			color-mix(in srgb, var(--brand-color) 20%, transparent),
+			transparent 30%
+		),
+		radial-gradient(
+			circle at 88% 14%,
+			rgba(233, 137, 184, 0.14),
+			transparent 28%
+		),
+		radial-gradient(
+			circle at 70% 88%,
+			rgba(118, 202, 165, 0.15),
+			transparent 30%
+		),
+		var(--background);
+}
+
+.flowora-panel {
+	background: color-mix(in srgb, var(--card) 94%, transparent);
+	box-shadow:
+		0 1px 2px rgba(16, 24, 40, 0.03),
+		0 12px 32px rgba(31, 38, 64, 0.04);
+}
+
 .scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: var(--french-gray) transparent;
+	scrollbar-width: thin;
+	scrollbar-color: var(--french-gray) transparent;
 }
-
 .scrollbar-thin::-webkit-scrollbar {
-  width: 6px;
+	width: 6px;
+	height: 6px;
 }
-
 .scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent;
+	background: transparent;
 }
-
 .scrollbar-thin::-webkit-scrollbar-thumb {
-  background-color: var(--french-gray);
-  border-radius: 3px;
+	background-color: var(--french-gray);
+	border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+	background-color: var(--paynes-gray);
 }

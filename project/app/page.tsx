@@ -1,172 +1,169 @@
-import Link from "next/link"
-import { ArrowRight, CheckCircle, Users, Kanban } from "lucide-react"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { ArrowRight, BarChart3, Building2, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { Features } from "@/components/landing/features";
+import { Footer } from "@/components/landing/footer";
+import { Header } from "@/components/landing/header";
+import { Hero } from "@/components/landing/hero";
+import { LandingExperience } from "@/components/landing/landing-experience";
+import {
+	FloatingOrb,
+	Parallax,
+	Reveal,
+} from "@/components/landing/landing-motion";
+import { Button } from "@/components/ui/button";
+
+const taskFlowBars = [
+	{ id: "day-01", height: 35 },
+	{ id: "day-02", height: 52 },
+	{ id: "day-03", height: 42 },
+	{ id: "day-04", height: 68 },
+	{ id: "day-05", height: 58 },
+	{ id: "day-06", height: 76 },
+	{ id: "day-07", height: 64 },
+	{ id: "day-08", height: 88 },
+	{ id: "day-09", height: 72 },
+	{ id: "day-10", height: 93 },
+] as const;
+
+const analyticsFeatures = [
+	"Live task and project metrics",
+	"Workspace-scoped reporting",
+	"Clear, decision-ready visualizations",
+] as const;
+
+const analyticsStats = [
+	{
+		label: "Completion",
+		value: "78%",
+		tone: "bg-[#f1efff] text-[#6558df] dark:bg-blue_munsell-900/55 dark:text-blue_munsell-300",
+	},
+	{
+		label: "In progress",
+		value: "24",
+		tone: "bg-[#fff7e8] text-[#b88329] dark:bg-[#342d21] dark:text-[#edc87d]",
+	},
+	{
+		label: "Overdue",
+		value: "4",
+		tone: "bg-[#fff0f2] text-[#c75d6c] dark:bg-[#3a242c] dark:text-[#f09aa6]",
+	},
+] as const;
 
 export default function HomePage() {
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-platinum-900 to-platinum-800 dark:from-outer_space-500 dark:to-payne's_gray-500">
-      {/* Header */}
-      <header className="border-b border-french_gray-300 dark:border-payne's_gray-400 bg-white/80 dark:bg-outer_space-500/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="text-2xl font-bold text-blue_munsell-500">ProjectFlow</div>
-            <div className="flex items-center space-x-4">
-              <ThemeToggle />
-              <Link
-                href="/dashboard"
-                className="text-outer_space-500 dark:text-platinum-500 hover:text-blue_munsell-500"
-              >
-                Dashboard
-              </Link>
-              <Link
-                href="/projects"
-                className="text-outer_space-500 dark:text-platinum-500 hover:text-blue_munsell-500"
-              >
-                Projects
-              </Link>
-              <Link href="/sign-in" className="text-outer_space-500 dark:text-platinum-500 hover:text-blue_munsell-500">
-                Sign In
-              </Link>
-              <Link
-                href="/sign-up"
-                className="px-4 py-2 bg-blue_munsell-500 text-white rounded-lg hover:bg-blue_munsell-600"
-              >
-                Get Started
-              </Link>
-            </div>
-          </div>
-        </div>
-      </header>
+	return (
+		<LandingExperience>
+			<div className="min-h-screen bg-background">
+				<Header />
 
-      {/* Hero Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-outer_space-500 dark:text-platinum-500 mb-6">
-            Manage Projects with
-            <span className="text-blue_munsell-500"> Kanban Boards</span>
-          </h1>
+				<main>
+					<Hero />
 
-          <p className="text-xl text-payne's_gray-500 dark:text-french_gray-500 mb-8 max-w-2xl mx-auto">
-            Organize tasks, collaborate with teams, and track progress with our intuitive drag-and-drop project
-            management platform.
-          </p>
+					<Features />
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center px-8 py-4 bg-blue_munsell-500 text-white rounded-lg hover:bg-blue_munsell-600 text-lg font-semibold"
-            >
-              Start Managing Projects
-              <ArrowRight className="ml-2" size={20} />
-            </Link>
-            <Link
-              href="/projects"
-              className="inline-flex items-center px-8 py-4 border-2 border-blue_munsell-500 text-blue_munsell-500 rounded-lg hover:bg-blue_munsell-50 dark:hover:bg-blue_munsell-900 text-lg font-semibold"
-            >
-              View Projects
-            </Link>
-          </div>
+					<section
+						id="analytics"
+						className="relative overflow-hidden px-4 pb-4 pt-16 sm:px-6 sm:pt-20 lg:px-8"
+					>
+						<div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2 lg:items-center">
+							<Reveal>
+								<p className="text-sm font-semibold text-[#479977]">
+									Know what is moving
+								</p>
 
-          {/* Feature highlights */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-            <div className="flex items-center justify-center space-x-2 text-outer_space-500 dark:text-platinum-500">
-              <Kanban className="text-blue_munsell-500" size={20} />
-              <span>Drag & Drop Boards</span>
-            </div>
-            <div className="flex items-center justify-center space-x-2 text-outer_space-500 dark:text-platinum-500">
-              <Users className="text-blue_munsell-500" size={20} />
-              <span>Team Collaboration</span>
-            </div>
-            <div className="flex items-center justify-center space-x-2 text-outer_space-500 dark:text-platinum-500">
-              <CheckCircle className="text-blue_munsell-500" size={20} />
-              <span>Task Management</span>
-            </div>
-          </div>
-        </div>
-      </section>
+								<h2 className="mt-2 text-3xl font-bold tracking-tight text-outer_space-900 sm:text-4xl dark:text-platinum-50">
+									See the shape of work as it changes.
+								</h2>
 
-      {/* Navigation Demo Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-outer_space-400/50">
-        <div className="container mx-auto text-center">
-          <h2 className="text-3xl font-bold text-outer_space-500 dark:text-platinum-500 mb-8">
-            🚀 Navigate the Mock Site
-          </h2>
-          <p className="text-lg text-payne's_gray-500 dark:text-french_gray-500 mb-8">
-            All pages are accessible without authentication for development purposes
-          </p>
+								<p className="mt-4 max-w-xl leading-7 text-paynes_gray-500">
+									Kanvas turns activity into a clear view of progress, overdue
+									work, status distribution, and team flow—without another
+									reporting tool.
+								</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            <Link
-              href="/dashboard"
-              className="p-4 bg-white dark:bg-outer_space-500 rounded-lg border border-french_gray-300 dark:border-payne's_gray-400 hover:shadow-lg transition-shadow"
-            >
-              <h3 className="font-semibold text-outer_space-500 dark:text-platinum-500 mb-2">Dashboard</h3>
-              <p className="text-sm text-payne's_gray-500 dark:text-french_gray-400">Main dashboard view</p>
-            </Link>
+								<div className="mt-6 space-y-3 text-sm text-paynes_gray-600 dark:text-french_gray-300">
+									{analyticsFeatures.map((item) => (
+										<p key={item} className="flex items-center gap-2">
+											<CheckCircle2 size={16} className="text-[#76caa5]" />
+											{item}
+										</p>
+									))}
+								</div>
+							</Reveal>
 
-            <Link
-              href="/projects"
-              className="p-4 bg-white dark:bg-outer_space-500 rounded-lg border border-french_gray-300 dark:border-payne's_gray-400 hover:shadow-lg transition-shadow"
-            >
-              <h3 className="font-semibold text-outer_space-500 dark:text-platinum-500 mb-2">Projects</h3>
-              <p className="text-sm text-payne's_gray-500 dark:text-french_gray-400">Projects listing page</p>
-            </Link>
+							<Parallax
+								distance={28}
+								className="flowora-panel rounded-3xl border border-french_gray-300 bg-white p-6 dark:border-paynes_gray-800 dark:bg-outer_space-500"
+							>
+								<div className="grid grid-cols-3 gap-3">
+									{analyticsStats.map((stat) => (
+										<div
+											key={stat.label}
+											className={`rounded-2xl p-4 ${stat.tone}`}
+										>
+											<p className="text-2xl font-bold">{stat.value}</p>
 
-            <Link
-              href="/projects/1"
-              className="p-4 bg-white dark:bg-outer_space-500 rounded-lg border border-french_gray-300 dark:border-payne's_gray-400 hover:shadow-lg transition-shadow"
-            >
-              <h3 className="font-semibold text-outer_space-500 dark:text-platinum-500 mb-2">Kanban Board</h3>
-              <p className="text-sm text-payne's_gray-500 dark:text-french_gray-400">Project board view</p>
-            </Link>
+											<p className="mt-1 text-xs">{stat.label}</p>
+										</div>
+									))}
+								</div>
 
-            <Link
-              href="/sign-in"
-              className="p-4 bg-white dark:bg-outer_space-500 rounded-lg border border-french_gray-300 dark:border-payne's_gray-400 hover:shadow-lg transition-shadow"
-            >
-              <h3 className="font-semibold text-outer_space-500 dark:text-platinum-500 mb-2">Auth Pages</h3>
-              <p className="text-sm text-payne's_gray-500 dark:text-french_gray-400">Sign in/up placeholders</p>
-            </Link>
-          </div>
-        </div>
-      </section>
+								<div className="mt-5 rounded-2xl bg-platinum-100 p-5 dark:bg-outer_space-400">
+									<div className="flex items-center justify-between">
+										<p className="text-sm font-semibold">Task flow</p>
 
-      {/* Task Implementation Status */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto">
-          <h2 className="text-3xl font-bold text-center text-outer_space-500 dark:text-platinum-500 mb-12">
-            Implementation Roadmap
-          </h2>
+										<BarChart3 size={17} className="text-blue_munsell-500" />
+									</div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { phase: "1.0", title: "Project Setup", status: "pending", tasks: 6 },
-              { phase: "2.0", title: "Authentication", status: "pending", tasks: 6 },
-              { phase: "3.0", title: "Database Setup", status: "pending", tasks: 6 },
-              { phase: "4.0", title: "Core Features", status: "pending", tasks: 6 },
-              { phase: "5.0", title: "Kanban Board", status: "pending", tasks: 6 },
-              { phase: "6.0", title: "Advanced Features", status: "pending", tasks: 6 },
-              { phase: "7.0", title: "Testing", status: "pending", tasks: 6 },
-              { phase: "8.0", title: "Deployment", status: "pending", tasks: 6 },
-            ].map((item) => (
-              <div
-                key={item.phase}
-                className="bg-white dark:bg-outer_space-500 p-6 rounded-lg border border-french_gray-300 dark:border-payne's_gray-400"
-              >
-                <div className="text-sm text-blue_munsell-500 font-semibold mb-2">Phase {item.phase}</div>
-                <h3 className="font-semibold text-outer_space-500 dark:text-platinum-500 mb-2">{item.title}</h3>
-                <div className="text-sm text-payne's_gray-500 dark:text-french_gray-400 mb-3">{item.tasks} tasks</div>
-                <div className="flex items-center">
-                  <div className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></div>
-                  <span className="text-sm text-payne's_gray-500 dark:text-french_gray-400 capitalize">
-                    {item.status}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  )
+									<div className="mt-5 flex h-28 items-end gap-2">
+										{taskFlowBars.map((bar) => (
+											<span
+												key={bar.id}
+												className="flex-1 rounded-t-md bg-linear-to-t from-blue_munsell-400 to-[#72bada]"
+												style={{
+													height: `${bar.height}%`,
+												}}
+											/>
+										))}
+									</div>
+								</div>
+							</Parallax>
+						</div>
+					</section>
+
+					<section
+						id="workspaces"
+						className="bg-white px-4 pb-16 pt-0 sm:px-6 sm:pb-20 lg:px-8 dark:bg-outer_space-800"
+					>
+						<Reveal className="mx-auto max-w-7xl rounded-4xl bg-linear-to-r from-blue_munsell-500 via-[#b26fce] to-[#f29586] p-px shadow-[0_24px_80px_rgba(116,103,240,.14)]">
+							<div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-white px-7 py-12 text-center dark:bg-outer_space-500 sm:px-12">
+								<FloatingOrb className="-right-20 -top-32 size-92 border-blue_munsell-400/15" />
+								<span className="relative mx-auto grid size-12 place-items-center rounded-2xl bg-blue_munsell-50 text-blue_munsell-600 dark:bg-blue_munsell-900/60 dark:text-blue_munsell-300">
+									<Building2 size={21} />
+								</span>
+
+								<h2 className="mt-5 text-3xl font-bold tracking-tight text-outer_space-900 dark:text-platinum-50">
+									A separate Kanvas for every team.
+								</h2>
+
+								<p className="relative mx-auto mt-3 max-w-2xl text-paynes_gray-500 dark:text-french_gray-400">
+									Move between teams without mixing projects, members, or
+									permissions. Each workspace stays focused, secure, and ready
+									for its own way of working.
+								</p>
+
+								<Link href="/sign-up" className="mt-7 inline-block">
+									<Button>
+										Open a blank Kanvas
+										<ArrowRight size={16} />
+									</Button>
+								</Link>
+							</div>
+						</Reveal>
+					</section>
+				</main>
+
+				<Footer />
+			</div>
+		</LandingExperience>
+	);
 }
